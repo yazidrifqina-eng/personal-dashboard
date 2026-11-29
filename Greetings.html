@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 10px;
+        background-color: #191919;
+        font-family: 'Poppins', sans-serif;
+        color: #ffffff;
+    }
+
+    h2 {
+        font-size: 22px;
+        font-weight: 600;
+        margin: 0;
+        color: #ffffff;
+    }
+</style>
+</head>
+
+<body>
+
+<h2 id="greeting"></h2>
+
+<script>
+function updateGreeting() {
+    const hour = new Date().getHours();
+
+    let greeting;
+
+    if (hour >= 5 && hour < 11) {
+        greeting = "Good Morning, Yazid!";
+    } else if (hour >= 11 && hour < 15) {
+        greeting = "Good Afternoon, Yazid!";
+    } else if (hour >= 15 && hour < 18) {
+        greeting = "Good Evening, Yazid!";
+    } else {
+        greeting = "Good Night, Yazid!";
+    }
+
+    document.getElementById("greeting").innerText = greeting;
+}
+
+updateGreeting();
+setInterval(updateGreeting, 60000);
+</script>
+
+</body>
+</html>
